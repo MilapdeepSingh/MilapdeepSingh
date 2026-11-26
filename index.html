@@ -1,1 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name – Shopify Developer</title>
+<meta name="description" content="Shopify projects by Your Name: custom themes, apps and speed work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e8eee9; --paper:#fbfcfa; --ink:#16293b; --muted:#53657a; --line:#c9d4cc; --accent:#2f7d4f;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"DM Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#101c26;--paper:#192a38;--ink:#e8eef2;--muted:#9fb0bf;--line:#2b4152;--accent:#6fcf97}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* hero */
+header{padding:72px 0 40px}
+.strip{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-bottom:48px}
+.strip i{flex:1}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7vw,5.4rem);line-height:1;letter-spacing:-.03em;max-width:12ch}
+.lede{margin-top:24px;max-width:52ch;color:var(--muted);font-size:1.15rem}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:500;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* filters */
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:24px 0 28px}
+.bar h2{font-family:var(--display);font-size:1.6rem;margin-right:auto}
+.chip{font:inherit;font-size:.95rem;padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* swatches */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px;padding-bottom:72px}
+.swatch{background:var(--paper);border-radius:6px 6px 14px 14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;
+  box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(22,41,59,.45);transform-origin:50% 0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.swatch:hover,.swatch:focus-visible{transform:rotate(-2.5deg) translateY(4px)}
+.color{height:170px;position:relative;display:flex;align-items:flex-end;padding:14px}
+.color::before{content:"";position:absolute;top:12px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.tag{font-size:.8rem;font-weight:500;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.88);color:#16293b}
+.label{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.label h3{font-family:var(--display);font-size:1.3rem;line-height:1.2}
+.label p{color:var(--muted);font-size:.95rem}
+.hex{margin-top:auto;padding-top:10px;font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;border-top:1px dashed var(--line)}
+.hidden{display:none}
+
+/* about + contact */
+.about{background:var(--ink);color:var(--bg);padding:64px 0}
+.about .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
+.about h2{font-family:var(--display);font-size:2rem;line-height:1.15}
+.about p{max-width:56ch;opacity:.88}
+.skills{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;list-style:none;padding:0}
+.skills li{border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:.95rem}
+footer{padding:28px 0;color:var(--muted);font-size:.9rem}
+@media (max-width:720px){.about .wrap{grid-template-columns:1fr}header{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <h1>Shopify stores, built to sell.</h1>
+    <p class="lede">I'm Your Name, a Shopify developer. I build custom themes, apps and fast checkouts for brands that want more than a template. Pick a swatch to open the live store.</p>
+    <div class="cta">
+      <a class="btn main" href="#work">See my work</a>
+      <a class="btn" href="mailto:you@example.com">Email me</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="work">
+  <div class="bar" role="group" aria-label="Filter projects">
+    <h2>Selected projects</h2>
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="Theme" aria-pressed="false">Themes</button>
+    <button class="chip" data-f="App" aria-pressed="false">Apps</button>
+    <button class="chip" data-f="Speed" aria-pressed="false">Speed</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>I take a store from "it works" to "it converts."</h2>
+      <p style="margin-top:16px">Write two or three sentences about yourself here: how many years you have worked with Shopify, the kinds of brands you help, and what clients usually say about working with you.</p>
+    </div>
+    <ul class="skills">
+      <li>Liquid</li><li>Online Store 2.0</li><li>Theme customization</li><li>Custom apps</li>
+      <li>Checkout extensions</li><li>Speed optimization</li><li>JavaScript</li><li>Figma to Shopify</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Your Name. <a href="https://github.com/yourusername">GitHub</a> · <a href="mailto:you@example.com">you@example.com</a></div>
+</footer>
+
+<script>
+/* EDIT THIS LIST: one entry per project. type must be Theme, App or Speed. */
+var projects = [
+  {name:"Brand One",   type:"Theme", color:"#e07a5f", url:"https://example.com", desc:"Custom theme with a bundle builder and sticky cart."},
+  {name:"Brand Two",   type:"Speed", color:"#3d85c6", url:"https://example.com", desc:"Cut load time from 5.2s to 1.8s without changing the design."},
+  {name:"Brand Three", type:"App",   color:"#6aa84f", url:"https://example.com", desc:"Subscription add-on app with a merchant dashboard."},
+  {name:"Brand Four",  type:"Theme", color:"#8e6bbf", url:"https://example.com", desc:"Figma-to-Shopify build on Online Store 2.0 sections."},
+  {name:"Brand Five",  type:"Speed", color:"#f2b134", url:"https://example.com", desc:"Image and script cleanup that lifted mobile conversions."},
+  {name:"Brand Six",   type:"App",   color:"#d6537a", url:"https://example.com", desc:"Checkout extension for gift messages and delivery dates."}
+];
+
+var grid = document.getElementById("grid"), strip = document.getElementById("strip");
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+projects.forEach(function(p){
+  var a = document.createElement("a");
+  a.className = "swatch"; a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+  a.dataset.type = p.type;
+  a.setAttribute("aria-label", p.name + ", " + p.type + " project, opens in a new tab");
+  a.innerHTML =
+    '<div class="color" style="background:' + esc(p.color) + '"><span class="tag">' + esc(p.type) + '</span></div>' +
+    '<div class="label"><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' +
+    '<div class="hex"><span>' + esc(p.color.toUpperCase()) + '</span><span>Visit store</span></div></div>';
+  grid.appendChild(a);
+  var s = document.createElement("i"); s.style.background = p.color; strip.appendChild(s);
+});
+
+document.querySelectorAll(".chip").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var f = btn.dataset.f;
+    document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed", c === btn)});
+    grid.querySelectorAll(".swatch").forEach(function(el){
+      el.classList.toggle("hidden", f !== "all" && el.dataset.type !== f);
+    });
+  });
+});
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
 
